@@ -1068,7 +1068,11 @@ def cmd_run(cfg, dry_run=False, poll_all=False):
         raise ValueError("poll.max_alerts_per_store must be a nonnegative integer")
     if dry_run:
         return _cmd_run(cfg, dry_run, poll_all)
-    outbox = delivery.open_outbox(BASE)
+    try:
+        outbox = delivery.open_outbox(BASE)
+    except delivery.LeaseHeld:
+        print('Another tracker holds the delivery journal lease; skipping', flush=True)
+        return
     _OUTBOX = outbox
     try:
         return _cmd_run(cfg, dry_run, poll_all, outbox)
@@ -1085,9 +1089,13 @@ def reconcile_delivery_observations(outbox, state, domain, products, seen, stock
     ids = {str(p["id"]) for p in products if "id" in p}
     for pid in ids & observed.keys():
         cursor = observed[pid]
-        if "stock" in cursor:
+        # `seen` without stock is a compacted observation: the product is known,
+        # but its availability snapshot was shed. Do not invent an empty snapshot
+        # or every current variant looks like a restock.
+        if "stock" in cursor or cursor.get("seen"):
             if pid not in seen:
                 seen.append(pid)
+        if "stock" in cursor:
             if stock is None:
                 stock = {}
             stock[pid] = copy.deepcopy(cursor["stock"])

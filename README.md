@@ -327,11 +327,19 @@ also runs after failure/cancellation. Polling prioritizes the oldest store poll
 timestamps, with configured order preserved for ties, so a budget-limited run
 continues with previously deferred stores on the next regular dispatch. Minimum
 interval checks and the external trigger cadence are unchanged.
-Workflow concurrency remains serialized;
-the journal additionally uses compare-and-swap and a 15-minute lease, refusing
-concurrent writers. A killed runner's lease expires naturally. Local runs use
-an atomic, fsynced journal and a process lock next to the script. Do not remove
-or reset a delivery journal to resolve an error: doing so loses deduplication.
+Workflow concurrency remains serialized. Checkpoints use compare-and-swap.
+The journal is compacted and capped well under 1 MB: empty price-variant
+shells are stored densely, sent receipts already covered by the per-product
+sequence are dropped, and observations that have rotated out of a store's
+recent polls keep their identity and sequence without the full snapshot.
+Timeouts and HTTP 409 conflicts are retried after a reread; the HTTP status
+is logged. A failed checkpoint stops that run's sends and does not leave the
+next run blocked. A separate lease file is refreshed while a run is alive and
+released on exit, including when the journal checkpoint failed. A stale lease
+is reclaimed. If another live run still holds the lease, this run logs a skip
+and exits successfully. Local runs use an atomic, fsynced journal and a
+process lock next to the script. Do not remove or reset a delivery journal to
+resolve an error: doing so loses deduplication.
 
 Offline coverage: `python3 -m unittest -v` includes success, failure, 429 cooldown,
 restart/cancellation, lost main-history commits, concurrency and existing filter,

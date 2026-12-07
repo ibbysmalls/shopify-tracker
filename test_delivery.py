@@ -1,9 +1,11 @@
 """Offline delivery regressions; no credentials or live messages."""
+import base64
 import copy
 import io
 import json
 import os
 import tempfile
+import time
 import unittest
 import urllib.error
 from contextlib import ExitStack, redirect_stdout, redirect_stderr
@@ -28,6 +30,32 @@ class MemoryBackend:
 
 def fresh_outbox(*_):
     return delivery.Outbox(MemoryBackend())
+
+
+class StubLease:
+    def __init__(self):
+        self.released = 0
+        self.lost = False
+
+    def release(self):
+        self.released += 1
+
+
+class MemoryLeaseStore:
+    def __init__(self):
+        self.doc = None
+        self.sha = None
+
+    def read(self):
+        return copy.deepcopy(self.doc), self.sha
+
+    def write(self, data, sha):
+        if sha != self.sha:
+            raise urllib.error.HTTPError('url', 409, 'Conflict', {}, None)
+        current = -1 if self.sha is None else int(self.sha.split('-')[1])
+        self.sha = 'sha-%s' % (current + 1)
+        self.doc = copy.deepcopy(data)
+        return self.sha
 
 
 class OutboxTests(unittest.TestCase):
@@ -165,14 +193,208 @@ class OutboxTests(unittest.TestCase):
         send.assert_not_called()
         self.assertEqual(box.data['events']['a']['status'], 'pending')
 
-    def test_remote_cas_conflict_stops_without_automatic_overwrite(self):
+    def _github(self, request):
         backend = object.__new__(delivery.GitHubBackend)
         backend.branch, backend.sha = 'delivery-state', 'old-sha'
-        backend.request = Mock(side_effect=urllib.error.HTTPError('url', 409, 'Conflict', {}, None))
-        with self.assertRaises(delivery.JournalError):
+        backend.request = request
+        return backend
+
+    def test_http_status_is_logged_and_client_errors_are_not_retried(self):
+        calls = []
+
+        def request(path, method='GET', data=None, timeout=None):
+            calls.append(method)
+            raise urllib.error.HTTPError('url', 422, 'Unprocessable Entity', {}, None)
+
+        backend = self._github(request)
+        with redirect_stdout(io.StringIO()) as output:
+            with self.assertRaises(delivery.JournalError) as caught:
+                backend.write({'version': 1, 'events': {}})
+        self.assertEqual(calls, ['PUT'])
+        self.assertIn('HTTP 422', str(caught.exception))
+        self.assertIn('HTTP 422', output.getvalue())
+
+    def test_timeout_retries_and_logs_timeout(self):
+        calls = []
+
+        def request(path, method='GET', data=None, timeout=None):
+            calls.append(method)
+            if method == 'PUT' and calls.count('PUT') == 1:
+                raise TimeoutError('timed out')
+            if method == 'GET':
+                raise urllib.error.HTTPError('url', 404, 'missing', {}, None)
+            return {'content': {'sha': 'ok'}}
+
+        backend = self._github(request)
+        with patch('delivery.time.sleep'), redirect_stdout(io.StringIO()) as output:
             backend.write({'version': 1, 'events': {}})
-        backend.request.assert_called_once()
-        self.assertEqual(backend.request.call_args.args[2]['sha'], 'old-sha')
+        self.assertEqual(calls, ['PUT', 'GET', 'PUT'])
+        self.assertIn('timed out', output.getvalue())
+        self.assertEqual(backend.sha, 'ok')
+
+    def test_conflict_accepts_write_that_already_landed(self):
+        puts = []
+
+        def request(path, method='GET', data=None, timeout=None):
+            if method == 'PUT':
+                puts.append(data)
+                raise urllib.error.HTTPError('url', 409, 'Conflict', {}, None)
+            return {'sha': 'landed', 'content': puts[0]['content']}
+
+        backend = self._github(request)
+        with redirect_stdout(io.StringIO()) as output:
+            backend.write({'version': 1, 'events': {}, 'retry_at': 5})
+        self.assertEqual(len(puts), 1)
+        self.assertEqual(puts[0]['sha'], 'old-sha')
+        self.assertEqual(backend.sha, 'landed')
+        self.assertIn('HTTP 409', output.getvalue())
+        self.assertIn('already stored', output.getvalue())
+
+    def test_conflict_retries_with_reread_sha(self):
+        puts = []
+
+        def request(path, method='GET', data=None, timeout=None):
+            if method == 'PUT':
+                puts.append(data.get('sha'))
+                if len(puts) == 1:
+                    raise urllib.error.HTTPError('url', 409, 'Conflict', {}, None)
+                return {'content': {'sha': 'final'}}
+            other = base64.b64encode(json.dumps({'version': 1, 'events': {'kept': 1}}).encode()).decode()
+            return {'sha': 'fresh-sha', 'content': other}
+
+        backend = self._github(request)
+        with patch('delivery.time.sleep'):
+            backend.write({'version': 1, 'events': {}})
+        self.assertEqual(puts, ['old-sha', 'fresh-sha'])
+        self.assertEqual(backend.sha, 'final')
+
+    def test_journal_roundtrip_preserves_dedupe_state(self):
+        key = delivery.event_key('shop.example', '2', 0)
+        data = {
+            'version': 1,
+            'retry_at': 1300,
+            'lease': {'owner': 'old', 'until': 10 ** 12},
+            'events': {
+                key: {'status': 'sent', 'message_id': 9, 'sent_at': 4},
+                'pending': {'status': 'pending', 'payload': {'domain': 'shop.example'}},
+                'ambiguous': {'status': 'sending', 'payload': {'secret': False}, 'retry_at': 8},
+            },
+            'observations': {'shop.example': {'2': {
+                'stock': {'20': {'available': False, 'title': 'M'}},
+                'next_sequence': 1,
+                '_revision': 3,
+                'prices': {'_advertised': {'version': 1, 'revision': 2, 'variants': {
+                    '20': {'active': None, 'contexts': {}},
+                }}},
+            }}},
+        }
+        prepared = delivery.prepare_journal(data)
+        self.assertNotIn('lease', prepared)
+        self.assertEqual(prepared['retry_at'], 1300)
+        self.assertNotIn(key, prepared['events'])  # covered by next_sequence
+        self.assertEqual(prepared['events']['ambiguous']['status'], 'sending')
+        self.assertEqual(prepared['events']['pending']['status'], 'pending')
+        raw, logical = delivery.encode_journal(prepared)
+        self.assertEqual(delivery.encode_journal(prepared)[0], raw)
+        self.assertLess(len(raw), delivery.JOURNAL_BUDGET)
+        restored = delivery.expand_journal(delivery.decode_stored(raw))
+        cursor = restored['observations']['shop.example']['2']
+        self.assertFalse(cursor['stock']['20']['available'])
+        self.assertEqual(cursor['next_sequence'], 1)
+        shell = cursor['prices']['_advertised']['variants']['20']
+        self.assertEqual(shell, {'active': None, 'contexts': {}})
+        self.assertEqual(delivery._canonical(delivery.decode_stored(raw)), logical)
+        plain = json.dumps({'version': 1, 'events': {'a': {'status': 'sent', 'message_id': 1, 'sent_at': 2}}}).encode()
+        self.assertEqual(delivery.decode_stored(plain)['events']['a']['message_id'], 1)
+
+    def test_stale_observations_keep_identity_and_real_price_context(self):
+        data = {'version': 1, 'events': {}, 'observations': {'shop': {
+            'old': {
+                'stock': {'9': {'available': True, 'title': 'M'}},
+                'next_sequence': 2,
+                '_revision': 1,
+                'prices': {'_advertised': {'version': 1, 'revision': 4, 'variants': {
+                    '9': {'active': '["USD",{}]', 'contexts': {'["USD",{}]': {'baseline': '40'}}},
+                    '8': {'active': None, 'contexts': {}},
+                }}},
+            },
+            'new': {'stock': {'1': {'available': True, 'title': 'S'}}, 'next_sequence': 0, '_revision': 500},
+        }}}
+        prepared = delivery.prepare_journal(data, budget=1, live_window=-1)
+        old = prepared['observations']['shop']['old']
+        self.assertTrue(old['seen'])
+        self.assertNotIn('stock', old)
+        self.assertEqual(old['next_sequence'], 2)
+        meta = old['prices']['_advertised']
+        self.assertIn('9', meta['variants'])
+        self.assertNotIn('seen_variants', meta)
+        self.assertEqual(meta['variants']['9']['contexts']['["USD",{}]']['baseline'], '40')
+
+    def test_budget_keeps_every_product_sequence(self):
+        observations = {}
+        for i in range(80):
+            observations[str(i)] = {
+                'seen': True, 'next_sequence': i % 5, '_revision': i,
+                'prices': {'_advertised': {
+                    'version': 1, 'revision': 1, 'variants': {},
+                    'seen_variants': [str(10 ** 13 + i * 40 + j) for j in range(25)],
+                }},
+            }
+        prepared = delivery.prepare_journal(
+            {'version': 1, 'events': {}, 'observations': {'shop': observations}},
+            budget=2500, live_window=0)
+        raw, _ = delivery.encode_journal(prepared)
+        self.assertLessEqual(len(raw), 2500)
+        self.assertEqual(set(prepared['observations']['shop']), set(observations))
+        self.assertEqual(prepared['observations']['shop']['0']['next_sequence'], 0)
+
+    def test_failed_checkpoint_releases_external_lease_without_flush(self):
+        backend = MemoryBackend()
+        lease = StubLease()
+        box = delivery.Outbox(backend, lease=lease)
+        self.assertEqual(backend.writes, 0)
+        backend.write = Mock(side_effect=delivery.JournalError('storage unavailable'))
+        with self.assertRaises(delivery.JournalError):
+            box.checkpoint()
+        box.close()
+        self.assertEqual(lease.released, 1)
+        backend.write.assert_called_once()
+
+    def test_live_lease_blocks_and_stale_lease_is_reclaimed(self):
+        store = MemoryLeaseStore()
+        with patch('delivery.time.time', return_value=1000):
+            holder = delivery.JournalLease(store, 'holder')
+            self.assertTrue(holder.acquire())
+            self.assertFalse(delivery.JournalLease(store, 'other').acquire())
+        with patch('delivery.time.time', return_value=1000 + 121):
+            self.assertTrue(delivery.JournalLease(store, 'other').acquire())
+        store2 = MemoryLeaseStore()
+        with patch('delivery.time.time', return_value=1000):
+            delivery.JournalLease(store2, 'holder').acquire()
+            delivery.JournalLease(store2, 'holder').release()
+            self.assertTrue(delivery.JournalLease(store2, 'other').acquire())
+
+    def test_lease_conflict_with_a_live_holder_is_a_skip(self):
+        store = MemoryLeaseStore()
+
+        def write(data, sha):
+            store.doc = {'owner': 'other', 'until': 10 ** 12, 'heartbeat': time.time()}
+            store.sha = 'taken'
+            raise urllib.error.HTTPError('url', 409, 'Conflict', {}, None)
+
+        store.write = write
+        self.assertFalse(delivery.JournalLease(store, 'mine').acquire())
+
+    def test_lease_release_failure_is_not_fatal(self):
+        store = MemoryLeaseStore()
+        store.doc = {'owner': 'mine', 'until': 10 ** 12, 'heartbeat': 1}
+        store.sha = 's'
+
+        def write(data, sha):
+            raise TimeoutError('slow')
+
+        store.write = write
+        delivery.JournalLease(store, 'mine').release()
 
 
 class TrackerDeliveryTests(unittest.TestCase):
@@ -197,6 +419,39 @@ class TrackerDeliveryTests(unittest.TestCase):
     def product(available=True):
         return {'id': 2, 'title': 'Shirt', 'product_type': 'Shirt', 'handle': 'shirt', 'currency': 'USD',
                 'variants': [{'id': 20, 'title': 'M', 'available': available, 'price': '50'}]}
+
+    def test_live_lease_is_a_clean_skip(self):
+        cfg = {'stores': [{'domain': 'example.com', 'name': 'Example', 'verified': True}]}
+        with patch.object(delivery, 'open_outbox', side_effect=delivery.LeaseHeld('held')), \
+                patch.object(tracker, 'fetch_products') as fetch, \
+                redirect_stdout(io.StringIO()) as output:
+            tracker.cmd_run(cfg)
+        fetch.assert_not_called()
+        self.assertIn('skipping', output.getvalue())
+        self.assertNotIsInstance(delivery.LeaseHeld(), delivery.JournalError)
+
+    def test_bounded_journal_does_not_replay_without_main_history(self):
+        backend = MemoryBackend()
+        send = Mock(return_value=10)
+        original = {'example.com': ['1'], '_poll_limit': 50}
+        self.run_tracker(backend, copy.deepcopy(original), [self.product()], send)
+        self.assertEqual(send.call_count, 1)
+        backend.data = delivery.expand_journal(
+            delivery.prepare_journal(backend.data, live_window=-1))
+        self.run_tracker(backend, copy.deepcopy(original), [self.product()], send)
+        self.assertEqual(send.call_count, 1)
+
+    def test_live_observation_roundtrip_still_restocks_after_lost_history(self):
+        backend = MemoryBackend()
+        send = Mock(return_value=10)
+        state = {'example.com': ['2'], '_poll_limit': 50,
+                 '_stock': {'example.com': {'2': tracker.snapshot_variants(self.product(False))}}}
+        self.run_tracker(backend, copy.deepcopy(state), [self.product()], send)
+        backend.data = delivery.expand_journal(delivery.prepare_journal(backend.data))
+        lost = {'example.com': ['1'], '_poll_limit': 50}
+        self.run_tracker(backend, copy.deepcopy(lost), [self.product(False)], send)
+        self.run_tracker(backend, copy.deepcopy(lost), [self.product()], send)
+        self.assertEqual(send.call_count, 2)
 
     def test_failed_event_retries_even_after_seen_advanced_and_product_disappears(self):
         backend = MemoryBackend()

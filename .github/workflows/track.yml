@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v5
-      - run: python3 tracker.py run
+      - run: python3 -u tracker.py run
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
