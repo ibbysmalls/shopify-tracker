@@ -385,6 +385,28 @@ class OutboxTests(unittest.TestCase):
         store.write = write
         self.assertFalse(delivery.JournalLease(store, 'mine').acquire())
 
+    def test_lease_refresh_conflict_retries_without_dropping_the_lease(self):
+        store = MemoryLeaseStore()
+        with patch('delivery.time.time', return_value=1000):
+            lease = delivery.JournalLease(store, 'mine')
+            self.assertTrue(lease.acquire())
+        original = store.write
+        calls = {'n': 0}
+
+        def write(data, sha):
+            calls['n'] += 1
+            if calls['n'] == 1:
+                raise urllib.error.HTTPError('url', 409, 'Conflict', {}, None)
+            return original(data, sha)
+
+        store.write = write
+        with patch('delivery.time.time', return_value=1040), redirect_stdout(io.StringIO()) as output:
+            self.assertTrue(lease.refresh())
+        self.assertFalse(lease.lost)
+        self.assertGreaterEqual(calls['n'], 2)
+        self.assertIn('retrying', output.getvalue())
+        self.assertEqual(store.doc['owner'], 'mine')
+
     def test_lease_release_failure_is_not_fatal(self):
         store = MemoryLeaseStore()
         store.doc = {'owner': 'mine', 'until': 10 ** 12, 'heartbeat': 1}

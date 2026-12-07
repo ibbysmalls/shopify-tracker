@@ -313,6 +313,9 @@ class GitHubBackend:
         self.timeout = 60
         self.attempts = 3
         self._logged_checkpoint = False
+        # Journal and lease commits share one branch. Hold this across a
+        # contents write so the two updates cannot race into a 409.
+        self.mutate_lock = threading.Lock()
         # Create only the dedicated journal branch; never overwrite an existing ref.
         try:
             self.request('/git/refs/heads/' + branch)
@@ -425,6 +428,16 @@ class GitHubBackend:
         return _canonical(stored) == logical
 
     def write(self, data):
+        lock = getattr(self, 'mutate_lock', None)
+        if lock:
+            lock.acquire()
+        try:
+            self._write_journal(data)
+        finally:
+            if lock:
+                lock.release()
+
+    def _write_journal(self, data):
         snapshot = prepare_journal(data)
         raw, logical = encode_journal(snapshot)
         path = '/contents/' + JOURNAL_PATH
@@ -477,6 +490,10 @@ class GitHubBackend:
 class GitHubLeaseStore:
     def __init__(self, backend):
         self.backend = backend
+
+    @property
+    def mutate_lock(self):
+        return self.backend.mutate_lock
 
     def read(self):
         path = '/contents/' + LEASE_PATH + '?ref=' + self.backend.branch
@@ -558,9 +575,28 @@ class JournalLease:
         return self._write(sha, now, True)
 
     def refresh(self):
+        # Owner lock first, then the branch lock, matching release().
         with self._lock:
             if self._releasing or self.lost:
                 return False
+            branch_lock = getattr(self.store, 'mutate_lock', None)
+            if branch_lock:
+                branch_lock.acquire()
+            try:
+                return self._refresh()
+            finally:
+                if branch_lock:
+                    branch_lock.release()
+
+    def _refresh(self):
+        """Renew our lease. A 409 here is a branch race, not another holder.
+
+        Journal checkpoints commit to the same branch. GitHub answers 409 when
+        the ref moved between the lease read and its PUT. Retry the compare
+        and swap. Give up the run only when a different owner still has a
+        fresh heartbeat.
+        """
+        for attempt in range(3):
             try:
                 doc, sha = self.store.read()
                 now = time.time()
@@ -573,13 +609,23 @@ class JournalLease:
                 self.store.write(self._body(now), sha)
                 return True
             except urllib.error.HTTPError as e:
+                if e.code in (409, 422) and attempt + 1 < 3:
+                    print('Delivery journal lease refresh conflict; retrying', flush=True)
+                    continue
                 print('Delivery journal lease HTTP %s' % e.code, flush=True)
-                if e.code == 409:
-                    self.lost = True
+                if e.code in (409, 422):
+                    try:
+                        doc, _sha = self.store.read()
+                    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                        return False
+                    if self._held_by_other(doc, time.time()):
+                        self.lost = True
+                        print('Delivery journal lease lost to another tracker', flush=True)
                 return False
             except (TimeoutError, urllib.error.URLError):
                 print('Delivery journal lease refresh failed', flush=True)
                 return False
+        return False
 
     def start(self, interval=45):
         if self._thread:
@@ -605,6 +651,9 @@ class JournalLease:
             self._releasing = True
         self.stop()
         with self._lock:
+            branch_lock = getattr(self.store, 'mutate_lock', None)
+            if branch_lock:
+                branch_lock.acquire()
             try:
                 doc, sha = self.store.read()
                 if not isinstance(doc, dict) or doc.get('owner') != self.owner:
@@ -612,6 +661,9 @@ class JournalLease:
                 self.store.write({'owner': self.owner, 'until': 0, 'heartbeat': 0, 'run_id': ''}, sha)
             except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
                 print('Delivery journal lease release failed: %s' % type(e).__name__, flush=True)
+            finally:
+                if branch_lock:
+                    branch_lock.release()
 
 
 class Outbox:
