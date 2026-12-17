@@ -18319,11 +18319,11 @@
   "_last_poll": {
     "www.myfitteds.com": 1797521648,
     "hatclub.com": 1797521652,
-    "sofreshclothing.com": 1797520749,
-    "culturekings.com": 1797521424,
-    "exclusivefitted.com": 1797521429,
-    "www.neweracap.com": 1797521434,
-    "procietyshop.com": 1797521439,
+    "sofreshclothing.com": 1797522321,
+    "culturekings.com": 1797522326,
+    "exclusivefitted.com": 1797522331,
+    "www.neweracap.com": 1797522335,
+    "procietyshop.com": 1797522341,
     "4ucaps.com": 1797521444,
     "www.hatdreams.com": 1797521449,
     "crownminded.com": 1797521454,
@@ -61099,7 +61099,7 @@
           "title": "77/8"
         },
         "51762768347301": {
-          "available": true,
+          "available": false,
           "title": "8"
         }
       },
@@ -525070,7 +525070,7 @@
     "sofreshclothing.com": {
       "15456751780055": {
         "_advertised": {
-          "revision": 4524,
+          "revision": 4525,
           "variants": {
             "67902987567319": {
               "active": null,
@@ -525102,7 +525102,7 @@
       },
       "15456752107735": {
         "_advertised": {
-          "revision": 4524,
+          "revision": 4525,
           "variants": {
             "67902989107415": {
               "active": null,
@@ -525134,7 +525134,7 @@
       },
       "15456752566487": {
         "_advertised": {
-          "revision": 4524,
+          "revision": 4525,
           "variants": {
             "67902990024919": {
               "active": null,
@@ -525166,7 +525166,7 @@
       },
       "15456753287383": {
         "_advertised": {
-          "revision": 4524,
+          "revision": 4525,
           "variants": {
             "67902991859927": {
               "active": null,
@@ -525198,7 +525198,7 @@
       },
       "15456754303191": {
         "_advertised": {
-          "revision": 4524,
+          "revision": 4525,
           "variants": {
             "67902994972887": {
               "active": null,
@@ -525230,7 +525230,7 @@
       },
       "15475068207319": {
         "_advertised": {
-          "revision": 3624,
+          "revision": 3625,
           "variants": {
             "68003344646359": {
               "active": null,
@@ -525254,7 +525254,7 @@
       },
       "15475074466007": {
         "_advertised": {
-          "revision": 3624,
+          "revision": 3625,
           "variants": {
             "68003399827671": {
               "active": null,
@@ -525278,7 +525278,7 @@
       },
       "15475081281751": {
         "_advertised": {
-          "revision": 3623,
+          "revision": 3624,
           "variants": {
             "68003486630103": {
               "active": null,
@@ -525302,7 +525302,7 @@
       },
       "15475084493015": {
         "_advertised": {
-          "revision": 3622,
+          "revision": 3623,
           "variants": {
             "68003559276759": {
               "active": null,
@@ -525326,7 +525326,7 @@
       },
       "15475086426327": {
         "_advertised": {
-          "revision": 3622,
+          "revision": 3623,
           "variants": {
             "68003609379031": {
               "active": null,
@@ -525350,7 +525350,7 @@
       },
       "15476205355223": {
         "_advertised": {
-          "revision": 3470,
+          "revision": 3471,
           "variants": {
             "68009360687319": {
               "active": null,
@@ -525406,7 +525406,7 @@
       },
       "15476206305495": {
         "_advertised": {
-          "revision": 3470,
+          "revision": 3471,
           "variants": {
             "68009363243223": {
               "active": null,
@@ -525462,7 +525462,7 @@
       },
       "15476206960855": {
         "_advertised": {
-          "revision": 3471,
+          "revision": 3472,
           "variants": {
             "68009364357335": {
               "active": null,
@@ -525518,7 +525518,7 @@
       },
       "15476214038743": {
         "_advertised": {
-          "revision": 3471,
+          "revision": 3472,
           "variants": {
             "68009401057495": {
               "active": null,
@@ -525546,7 +525546,7 @@
       },
       "15480395006167": {
         "_advertised": {
-          "revision": 2905,
+          "revision": 2906,
           "variants": {
             "68030690427095": {
               "active": null,
@@ -525574,7 +525574,7 @@
       },
       "15480396415191": {
         "_advertised": {
-          "revision": 2905,
+          "revision": 2906,
           "variants": {
             "68030694686935": {
               "active": null,
@@ -525602,7 +525602,7 @@
       },
       "15480396579031": {
         "_advertised": {
-          "revision": 2906,
+          "revision": 2907,
           "variants": {
             "68030695801047": {
               "active": null,
@@ -525630,7 +525630,7 @@
       },
       "15480396710103": {
         "_advertised": {
-          "revision": 2906,
+          "revision": 2907,
           "variants": {
             "68030696718551": {
               "active": null,
@@ -525658,7 +525658,7 @@
       },
       "15480396906711": {
         "_advertised": {
-          "revision": 2906,
+          "revision": 2907,
           "variants": {
             "68030698619095": {
               "active": null,
@@ -525686,7 +525686,7 @@
       },
       "15487909494999": {
         "_advertised": {
-          "revision": 2926,
+          "revision": 2927,
           "variants": {
             "68068042309847": {
               "active": null,
@@ -525718,7 +525718,7 @@
       },
       "15487922569431": {
         "_advertised": {
-          "revision": 2926,
+          "revision": 2927,
           "variants": {
             "68068094705879": {
               "active": null,
@@ -525750,7 +525750,7 @@
       },
       "15487931810007": {
         "_advertised": {
-          "revision": 2926,
+          "revision": 2927,
           "variants": {
             "68068118855895": {
               "active": null,
@@ -525782,7 +525782,7 @@
       },
       "15487940100311": {
         "_advertised": {
-          "revision": 2926,
+          "revision": 2927,
           "variants": {
             "68068144578775": {
               "active": null,
@@ -525814,7 +525814,7 @@
       },
       "15513818366167": {
         "_advertised": {
-          "revision": 2013,
+          "revision": 2014,
           "variants": {
             "68220205203671": {
               "active": null,
@@ -525838,7 +525838,7 @@
       },
       "15513818824919": {
         "_advertised": {
-          "revision": 2013,
+          "revision": 2014,
           "variants": {
             "68220211790039": {
               "active": null,
@@ -525862,7 +525862,7 @@
       },
       "15513820233943": {
         "_advertised": {
-          "revision": 2013,
+          "revision": 2014,
           "variants": {
             "68220223062231": {
               "active": null,
@@ -525886,7 +525886,7 @@
       },
       "15513823215831": {
         "_advertised": {
-          "revision": 2013,
+          "revision": 2014,
           "variants": {
             "68220228534487": {
               "active": null,
@@ -525914,7 +525914,7 @@
       },
       "15513823314135": {
         "_advertised": {
-          "revision": 2013,
+          "revision": 2014,
           "variants": {
             "68220228763863": {
               "active": null,
@@ -525942,7 +525942,7 @@
       },
       "15515939143895": {
         "_advertised": {
-          "revision": 1929,
+          "revision": 1930,
           "variants": {
             "68237860372695": {
               "active": null,
@@ -525970,7 +525970,7 @@
       },
       "15515971092695": {
         "_advertised": {
-          "revision": 1928,
+          "revision": 1929,
           "variants": {
             "68238059045079": {
               "active": null,
@@ -525998,7 +525998,7 @@
       },
       "15522800828631": {
         "_advertised": {
-          "revision": 1645,
+          "revision": 1646,
           "variants": {
             "68279553458391": {
               "active": null,
@@ -526022,7 +526022,7 @@
       },
       "15539180830935": {
         "_advertised": {
-          "revision": 1214,
+          "revision": 1215,
           "variants": {
             "68409212666071": {
               "active": null,
@@ -526038,7 +526038,7 @@
       },
       "15539185909975": {
         "_advertised": {
-          "revision": 1213,
+          "revision": 1214,
           "variants": {
             "68409367265495": {
               "active": null,
@@ -526054,7 +526054,7 @@
       },
       "15539187122391": {
         "_advertised": {
-          "revision": 1213,
+          "revision": 1214,
           "variants": {
             "68409415303383": {
               "active": null,
@@ -526066,7 +526066,7 @@
       },
       "15569109942487": {
         "_advertised": {
-          "revision": 603,
+          "revision": 604,
           "variants": {
             "68723415318743": {
               "active": null,
@@ -526079,7 +526079,7 @@
       },
       "15588885856471": {
         "_advertised": {
-          "revision": 83,
+          "revision": 84,
           "variants": {
             "68945893359831": {
               "active": null,
@@ -526112,7 +526112,7 @@
       },
       "15588916035799": {
         "_advertised": {
-          "revision": 83,
+          "revision": 84,
           "variants": {
             "68945942380759": {
               "active": null,
@@ -526149,7 +526149,7 @@
         "49545809101015": "49.99",
         "49545809133783": "49.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "43782498123991": {
               "active": null,
@@ -526182,7 +526182,7 @@
         "49503953780951": "29.99",
         "49503953813719": "34.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "49503953682647": {
               "active": null,
@@ -526220,7 +526220,7 @@
         "49503963578583": "39.99",
         "49503963611351": "39.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "49503957549271": {
               "active": null,
@@ -526276,7 +526276,7 @@
         "49503975178455": "39.99",
         "49503975211223": "39.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "49503974981847": {
               "active": null,
@@ -526321,7 +526321,7 @@
         "49620334837975": "64.99",
         "49620334870743": "64.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "49620334739671": {
               "active": null,
@@ -526359,7 +526359,7 @@
         "49806878638295": "44.99",
         "49806878671063": "44.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "49806807695575": {
               "active": null,
@@ -526410,7 +526410,7 @@
         "49807004434647": "44.99",
         "49807004467415": "44.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "49807004401879": {
               "active": null,
@@ -526565,7 +526565,7 @@
         "49807462924503": "44.99",
         "49807462957271": "44.99",
         "_advertised": {
-          "revision": 5025,
+          "revision": 5026,
           "variants": {
             "49807170830551": {
               "active": null,
@@ -527115,7 +527115,7 @@
     "culturekings.com": {
       "15400361623665": {
         "_advertised": {
-          "revision": 1460,
+          "revision": 1461,
           "variants": {
             "67618928263281": {
               "active": null,
@@ -527143,7 +527143,7 @@
       },
       "15432098971761": {
         "_advertised": {
-          "revision": 1297,
+          "revision": 1298,
           "variants": {
             "67789178470513": {
               "active": null,
@@ -527179,7 +527179,7 @@
       },
       "15457271677041": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "68154752565361": {
               "active": null,
@@ -527222,7 +527222,7 @@
       },
       "15457273905265": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "68154761412721": {
               "active": null,
@@ -527265,7 +527265,7 @@
       },
       "15462077792369": {
         "_advertised": {
-          "revision": 3868,
+          "revision": 3869,
           "variants": {
             "68331295539313": {
               "active": null,
@@ -527301,7 +527301,7 @@
       },
       "15467203166321": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "68361436168305": {
               "active": null,
@@ -527344,7 +527344,7 @@
       },
       "15478572908657": {
         "_advertised": {
-          "revision": 1298,
+          "revision": 1299,
           "variants": {
             "68728961499249": {
               "active": null,
@@ -527380,7 +527380,7 @@
       },
       "15478573826161": {
         "_advertised": {
-          "revision": 1298,
+          "revision": 1299,
           "variants": {
             "68728998887537": {
               "active": null,
@@ -527416,7 +527416,7 @@
       },
       "15478578806897": {
         "_advertised": {
-          "revision": 3096,
+          "revision": 3097,
           "variants": {
             "68729223479409": {
               "active": null,
@@ -527452,7 +527452,7 @@
       },
       "15478589489265": {
         "_advertised": {
-          "revision": 1298,
+          "revision": 1299,
           "variants": {
             "68729587171441": {
               "active": null,
@@ -527488,7 +527488,7 @@
       },
       "15482782646385": {
         "_advertised": {
-          "revision": 831,
+          "revision": 832,
           "variants": {
             "68802031747185": {
               "active": null,
@@ -527524,7 +527524,7 @@
       },
       "15490390327409": {
         "_advertised": {
-          "revision": 2616,
+          "revision": 2617,
           "variants": {
             "71221921775729": {
               "active": null,
@@ -527556,7 +527556,7 @@
       },
       "15490390360177": {
         "_advertised": {
-          "revision": 2616,
+          "revision": 2617,
           "variants": {
             "71221921808497": {
               "active": null,
@@ -527588,7 +527588,7 @@
       },
       "15490390392945": {
         "_advertised": {
-          "revision": 169,
+          "revision": 170,
           "variants": {
             "71221921874033": {
               "active": null,
@@ -527620,7 +527620,7 @@
       },
       "15490390458481": {
         "_advertised": {
-          "revision": 2616,
+          "revision": 2617,
           "variants": {
             "71221921906801": {
               "active": null,
@@ -527652,7 +527652,7 @@
       },
       "15490390491249": {
         "_advertised": {
-          "revision": 2616,
+          "revision": 2617,
           "variants": {
             "71221921939569": {
               "active": null,
@@ -527684,7 +527684,7 @@
       },
       "15500359860337": {
         "_advertised": {
-          "revision": 1002,
+          "revision": 1003,
           "variants": {
             "71275309760625": {
               "active": null,
@@ -527696,7 +527696,7 @@
       },
       "15500360581233": {
         "_advertised": {
-          "revision": 821,
+          "revision": 822,
           "variants": {
             "71275311497329": {
               "active": null,
@@ -527728,7 +527728,7 @@
       },
       "15500360614001": {
         "_advertised": {
-          "revision": 821,
+          "revision": 822,
           "variants": {
             "71275311530097": {
               "active": null,
@@ -527760,7 +527760,7 @@
       },
       "15500360745073": {
         "_advertised": {
-          "revision": 1298,
+          "revision": 1299,
           "variants": {
             "71275311693937": {
               "active": null,
@@ -527796,7 +527796,7 @@
       },
       "15500360777841": {
         "_advertised": {
-          "revision": 169,
+          "revision": 170,
           "variants": {
             "71275311988849": {
               "active": null,
@@ -527832,7 +527832,7 @@
       },
       "15506193252465": {
         "_advertised": {
-          "revision": 2118,
+          "revision": 2119,
           "variants": {
             "71308575113329": {
               "active": null,
@@ -527864,7 +527864,7 @@
       },
       "15506195480689": {
         "_advertised": {
-          "revision": 832,
+          "revision": 833,
           "variants": {
             "71308582191217": {
               "active": null,
@@ -527892,7 +527892,7 @@
       },
       "15506327437425": {
         "_advertised": {
-          "revision": 832,
+          "revision": 833,
           "variants": {
             "71310192869489": {
               "active": null,
@@ -527920,7 +527920,7 @@
       },
       "15513293553777": {
         "_advertised": {
-          "revision": 831,
+          "revision": 832,
           "variants": {
             "71338718888049": {
               "active": null,
@@ -527963,7 +527963,7 @@
       },
       "15515234861169": {
         "_advertised": {
-          "revision": 1298,
+          "revision": 1299,
           "variants": {
             "71350638805105": {
               "active": null,
@@ -527999,7 +527999,7 @@
       },
       "15515234893937": {
         "_advertised": {
-          "revision": 831,
+          "revision": 832,
           "variants": {
             "71350638837873": {
               "active": null,
@@ -528063,7 +528063,7 @@
       },
       "15515234926705": {
         "_advertised": {
-          "revision": 922,
+          "revision": 923,
           "variants": {
             "71350638870641": {
               "active": null,
@@ -528099,7 +528099,7 @@
       },
       "15515234959473": {
         "_advertised": {
-          "revision": 1002,
+          "revision": 1003,
           "variants": {
             "71350639100017": {
               "active": null,
@@ -528135,7 +528135,7 @@
       },
       "15515235025009": {
         "_advertised": {
-          "revision": 1298,
+          "revision": 1299,
           "variants": {
             "71350639788145": {
               "active": null,
@@ -528171,7 +528171,7 @@
       },
       "15515235123313": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "71350640050289": {
               "active": null,
@@ -528209,7 +528209,7 @@
       },
       "15515237449841": {
         "_advertised": {
-          "revision": 169,
+          "revision": 170,
           "variants": {
             "71350643720305": {
               "active": null,
@@ -528247,7 +528247,7 @@
       },
       "15527531872369": {
         "_advertised": {
-          "revision": 832,
+          "revision": 833,
           "variants": {
             "71404893765745": {
               "active": null,
@@ -528275,7 +528275,7 @@
       },
       "15527532626033": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71404898451569": {
               "active": null,
@@ -528311,7 +528311,7 @@
       },
       "15527535935601": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71404916605041": {
               "active": null,
@@ -528347,7 +528347,7 @@
       },
       "15527539212401": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "71404938887281": {
               "active": null,
@@ -528390,7 +528390,7 @@
       },
       "15527539310705": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71404939968625": {
               "active": null,
@@ -528426,7 +528426,7 @@
       },
       "15533434830961": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71439921021041": {
               "active": null,
@@ -528462,7 +528462,7 @@
       },
       "15533438566513": {
         "_advertised": {
-          "revision": 153,
+          "revision": 154,
           "variants": {
             "71439929639025": {
               "active": null,
@@ -528505,7 +528505,7 @@
       },
       "15533448659057": {
         "_advertised": {
-          "revision": 153,
+          "revision": 154,
           "variants": {
             "71439942746225": {
               "active": null,
@@ -528543,7 +528543,7 @@
       },
       "15533476216945": {
         "_advertised": {
-          "revision": 153,
+          "revision": 154,
           "variants": {
             "71439980298353": {
               "active": null,
@@ -528586,7 +528586,7 @@
       },
       "15533502660721": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71440019095665": {
               "active": null,
@@ -528622,7 +528622,7 @@
       },
       "15533509771377": {
         "_advertised": {
-          "revision": 1210,
+          "revision": 1211,
           "variants": {
             "71440030924913": {
               "active": null,
@@ -528634,7 +528634,7 @@
       },
       "15533526843505": {
         "_advertised": {
-          "revision": 153,
+          "revision": 154,
           "variants": {
             "71440059433073": {
               "active": null,
@@ -528672,7 +528672,7 @@
       },
       "15533696450673": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71440725835889": {
               "active": null,
@@ -528708,7 +528708,7 @@
       },
       "15536847224945": {
         "_advertised": {
-          "revision": 1210,
+          "revision": 1211,
           "variants": {
             "71456299188337": {
               "active": null,
@@ -528744,7 +528744,7 @@
       },
       "15536847290481": {
         "_advertised": {
-          "revision": 1210,
+          "revision": 1211,
           "variants": {
             "71456299286641": {
               "active": null,
@@ -528784,7 +528784,7 @@
       },
       "15546948911217": {
         "_advertised": {
-          "revision": 635,
+          "revision": 636,
           "variants": {
             "71505363107953": {
               "active": null,
@@ -528816,7 +528816,7 @@
       },
       "15546949140593": {
         "_advertised": {
-          "revision": 634,
+          "revision": 635,
           "variants": {
             "71505363337329": {
               "active": null,
@@ -528848,7 +528848,7 @@
       },
       "15547882930289": {
         "_advertised": {
-          "revision": 832,
+          "revision": 833,
           "variants": {
             "71507743670385": {
               "active": null,
@@ -528876,7 +528876,7 @@
       },
       "15547882963057": {
         "_advertised": {
-          "revision": 832,
+          "revision": 833,
           "variants": {
             "71507743703153": {
               "active": null,
@@ -528904,7 +528904,7 @@
       },
       "15547884503153": {
         "_advertised": {
-          "revision": 832,
+          "revision": 833,
           "variants": {
             "71507751960689": {
               "active": null,
@@ -528932,7 +528932,7 @@
       },
       "15547884568689": {
         "_advertised": {
-          "revision": 832,
+          "revision": 833,
           "variants": {
             "71507752058993": {
               "active": null,
@@ -528960,7 +528960,7 @@
       },
       "15549899571313": {
         "_advertised": {
-          "revision": 634,
+          "revision": 635,
           "variants": {
             "71519134285937": {
               "active": null,
@@ -528992,7 +528992,7 @@
       },
       "15549908746353": {
         "_advertised": {
-          "revision": 535,
+          "revision": 536,
           "variants": {
             "71519216205937": {
               "active": null,
@@ -529020,7 +529020,7 @@
       },
       "15552609714289": {
         "_advertised": {
-          "revision": 635,
+          "revision": 636,
           "variants": {
             "71538369167473": {
               "active": null,
@@ -529052,7 +529052,7 @@
       },
       "15556082172017": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562937303153": {
               "active": null,
@@ -529084,7 +529084,7 @@
       },
       "15556082204785": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562937335921": {
               "active": null,
@@ -529116,7 +529116,7 @@
       },
       "15556082303089": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562937434225": {
               "active": null,
@@ -529148,7 +529148,7 @@
       },
       "15556082335857": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562937466993": {
               "active": null,
@@ -529180,7 +529180,7 @@
       },
       "15556082401393": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562937761905": {
               "active": null,
@@ -529212,7 +529212,7 @@
       },
       "15556082434161": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562937958513": {
               "active": null,
@@ -529244,7 +529244,7 @@
       },
       "15556082466929": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562937991281": {
               "active": null,
@@ -529276,7 +529276,7 @@
       },
       "15556082532465": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562938220657": {
               "active": null,
@@ -529308,7 +529308,7 @@
       },
       "15556082565233": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562938581105": {
               "active": null,
@@ -529340,7 +529340,7 @@
       },
       "15556082598001": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562938777713": {
               "active": null,
@@ -529372,7 +529372,7 @@
       },
       "15556082630769": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562939138161": {
               "active": null,
@@ -529404,7 +529404,7 @@
       },
       "15556082663537": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562939334769": {
               "active": null,
@@ -529436,7 +529436,7 @@
       },
       "15556082696305": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562939367537": {
               "active": null,
@@ -529468,7 +529468,7 @@
       },
       "15556082729073": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562939564145": {
               "active": null,
@@ -529500,7 +529500,7 @@
       },
       "15556082761841": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562939760753": {
               "active": null,
@@ -529532,7 +529532,7 @@
       },
       "15556082860145": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562940350577": {
               "active": null,
@@ -529564,7 +529564,7 @@
       },
       "15556082925681": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562940416113": {
               "active": null,
@@ -529596,7 +529596,7 @@
       },
       "15556083089521": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562941431921": {
               "active": null,
@@ -529628,7 +529628,7 @@
       },
       "15556083122289": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562941464689": {
               "active": null,
@@ -529660,7 +529660,7 @@
       },
       "15556083155057": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562941497457": {
               "active": null,
@@ -529692,7 +529692,7 @@
       },
       "15556083286129": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562941792369": {
               "active": null,
@@ -529724,7 +529724,7 @@
       },
       "15556083318897": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562941825137": {
               "active": null,
@@ -529756,7 +529756,7 @@
       },
       "15556083449969": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "71562942775409": {
               "active": null,
@@ -529788,7 +529788,7 @@
       },
       "15556696146033": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "71565980139633": {
               "active": null,
@@ -529821,7 +529821,7 @@
       },
       "15556696539249": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "71565981319281": {
               "active": null,
@@ -529854,7 +529854,7 @@
       },
       "15556701094001": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "71565999964273": {
               "active": null,
@@ -529887,7 +529887,7 @@
       },
       "15572262223985": {
         "_advertised": {
-          "revision": 270,
+          "revision": 271,
           "variants": {
             "71675558428785": {
               "active": null,
@@ -529915,7 +529915,7 @@
       },
       "15572262256753": {
         "_advertised": {
-          "revision": 270,
+          "revision": 271,
           "variants": {
             "71675558461553": {
               "active": null,
@@ -529943,7 +529943,7 @@
       },
       "15572262289521": {
         "_advertised": {
-          "revision": 270,
+          "revision": 271,
           "variants": {
             "71675558494321": {
               "active": null,
@@ -529971,7 +529971,7 @@
       },
       "15573255094385": {
         "_advertised": {
-          "revision": 234,
+          "revision": 235,
           "variants": {
             "71680544800881": {
               "active": null,
@@ -530010,7 +530010,7 @@
         "40121715425393": "39.00",
         "43278477328497": "39.00",
         "_advertised": {
-          "revision": 5028,
+          "revision": 5029,
           "variants": {
             "40121715261553": {
               "active": null,
@@ -530046,7 +530046,7 @@
       },
       "6967841325169": {
         "_advertised": {
-          "revision": 1302,
+          "revision": 1303,
           "variants": {
             "40549288247409": {
               "active": null,
@@ -530082,7 +530082,7 @@
       },
       "6973360767089": {
         "_advertised": {
-          "revision": 1297,
+          "revision": 1298,
           "variants": {
             "40567348428913": {
               "active": null,
@@ -530134,7 +530134,7 @@
       },
       "7140613455985": {
         "_advertised": {
-          "revision": 923,
+          "revision": 924,
           "variants": {
             "41007724888177": {
               "active": null,
@@ -530170,7 +530170,7 @@
       },
       "7591980957809": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "43017498394737": {
               "active": null,
@@ -530198,7 +530198,7 @@
       },
       "7591994622065": {
         "_advertised": {
-          "revision": 1401,
+          "revision": 1402,
           "variants": {
             "43017536733297": {
               "active": null,
@@ -530226,7 +530226,7 @@
       },
       "7591994818673": {
         "_advertised": {
-          "revision": 1401,
+          "revision": 1402,
           "variants": {
             "43017537060977": {
               "active": null,
@@ -530254,7 +530254,7 @@
       },
       "7591994949745": {
         "_advertised": {
-          "revision": 1401,
+          "revision": 1402,
           "variants": {
             "43017538109553": {
               "active": null,
@@ -530282,7 +530282,7 @@
       },
       "7592000782449": {
         "_advertised": {
-          "revision": 532,
+          "revision": 533,
           "variants": {
             "43017551642737": {
               "active": null,
@@ -530310,7 +530310,7 @@
       },
       "7592000847985": {
         "_advertised": {
-          "revision": 532,
+          "revision": 533,
           "variants": {
             "43017551839345": {
               "active": null,
@@ -530338,7 +530338,7 @@
       },
       "7592000946289": {
         "_advertised": {
-          "revision": 532,
+          "revision": 533,
           "variants": {
             "43017552068721": {
               "active": null,
@@ -530366,7 +530366,7 @@
       },
       "7592001044593": {
         "_advertised": {
-          "revision": 532,
+          "revision": 533,
           "variants": {
             "43017552298097": {
               "active": null,
@@ -530394,7 +530394,7 @@
       },
       "7592001208433": {
         "_advertised": {
-          "revision": 532,
+          "revision": 533,
           "variants": {
             "43017552593009": {
               "active": null,
@@ -530422,7 +530422,7 @@
       },
       "7592008908913": {
         "_advertised": {
-          "revision": 1482,
+          "revision": 1483,
           "variants": {
             "43017572417649": {
               "active": null,
@@ -530458,7 +530458,7 @@
       },
       "7592009171057": {
         "_advertised": {
-          "revision": 1482,
+          "revision": 1483,
           "variants": {
             "43017572843633": {
               "active": null,
@@ -530494,7 +530494,7 @@
       },
       "7604707917937": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "43048621998193": {
               "active": null,
@@ -530527,7 +530527,7 @@
       },
       "7604707950705": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "43048622162033": {
               "active": null,
@@ -530560,7 +530560,7 @@
       },
       "7604708016241": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "43048622489713": {
               "active": null,
@@ -530593,7 +530593,7 @@
       },
       "7616374014065": {
         "_advertised": {
-          "revision": 535,
+          "revision": 536,
           "variants": {
             "43105517633649": {
               "active": null,
@@ -530621,7 +530621,7 @@
       },
       "7616374210673": {
         "_advertised": {
-          "revision": 535,
+          "revision": 536,
           "variants": {
             "43105517961329": {
               "active": null,
@@ -530649,7 +530649,7 @@
       },
       "7616374374513": {
         "_advertised": {
-          "revision": 535,
+          "revision": 536,
           "variants": {
             "43105518256241": {
               "active": null,
@@ -530677,7 +530677,7 @@
       },
       "7616374603889": {
         "_advertised": {
-          "revision": 535,
+          "revision": 536,
           "variants": {
             "43105518616689": {
               "active": null,
@@ -530710,7 +530710,7 @@
         "43190089121905": "120.00",
         "43190089154673": "120.00",
         "_advertised": {
-          "revision": 5028,
+          "revision": 5029,
           "variants": {
             "43190089023601": {
               "active": null,
@@ -530738,7 +530738,7 @@
       },
       "7754828644465": {
         "_advertised": {
-          "revision": 166,
+          "revision": 167,
           "variants": {
             "43623858962545": {
               "active": null,
@@ -530781,7 +530781,7 @@
       },
       "7754828710001": {
         "_advertised": {
-          "revision": 166,
+          "revision": 167,
           "variants": {
             "43623859355761": {
               "active": null,
@@ -530824,7 +530824,7 @@
       },
       "7754828742769": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "43623859585137": {
               "active": null,
@@ -530867,7 +530867,7 @@
       },
       "7764051132529": {
         "_advertised": {
-          "revision": 610,
+          "revision": 611,
           "variants": {
             "43652606066801": {
               "active": null,
@@ -530903,7 +530903,7 @@
       },
       "7764994687089": {
         "_advertised": {
-          "revision": 234,
+          "revision": 235,
           "variants": {
             "43656851947633": {
               "active": null,
@@ -530939,7 +530939,7 @@
       },
       "7764994719857": {
         "_advertised": {
-          "revision": 234,
+          "revision": 235,
           "variants": {
             "43656852177009": {
               "active": null,
@@ -530975,7 +530975,7 @@
       },
       "7765625307249": {
         "_advertised": {
-          "revision": 165,
+          "revision": 166,
           "variants": {
             "43662270759025": {
               "active": null,
@@ -531018,7 +531018,7 @@
       },
       "7767211147377": {
         "_advertised": {
-          "revision": 923,
+          "revision": 924,
           "variants": {
             "43676834070641": {
               "active": null,
@@ -574411,7 +574411,7 @@
     "www.neweracap.com": {
       "15450992836835": {
         "_advertised": {
-          "revision": 1684,
+          "revision": 1685,
           "variants": {
             "67827711443171": {
               "active": null,
@@ -574443,7 +574443,7 @@
       },
       "15545774670051": {
         "_advertised": {
-          "revision": 1114,
+          "revision": 1115,
           "variants": {
             "69059266281699": {
               "active": null,
@@ -574475,7 +574475,7 @@
       },
       "8787610009827": {
         "_advertised": {
-          "revision": 637,
+          "revision": 638,
           "variants": {
             "46080443220195": {
               "active": null,
@@ -574503,7 +574503,7 @@
       },
       "9510639665379": {
         "_advertised": {
-          "revision": 1414,
+          "revision": 1415,
           "variants": {
             "49292492636387": {
               "active": null,
@@ -574531,7 +574531,7 @@
       },
       "9510639730915": {
         "_advertised": {
-          "revision": 1414,
+          "revision": 1415,
           "variants": {
             "49292492865763": {
               "active": null,
@@ -574559,7 +574559,7 @@
       },
       "9510639894755": {
         "_advertised": {
-          "revision": 1414,
+          "revision": 1415,
           "variants": {
             "49292494045411": {
               "active": null,
@@ -574587,7 +574587,7 @@
       },
       "9510640091363": {
         "_advertised": {
-          "revision": 1414,
+          "revision": 1415,
           "variants": {
             "49292494635235": {
               "active": null,
@@ -574615,7 +574615,7 @@
       },
       "9510641467619": {
         "_advertised": {
-          "revision": 1414,
+          "revision": 1415,
           "variants": {
             "49292503122147": {
               "active": null,
@@ -574643,7 +574643,7 @@
       },
       "9510641598691": {
         "_advertised": {
-          "revision": 1414,
+          "revision": 1415,
           "variants": {
             "49292503941347": {
               "active": null,
@@ -574679,7 +574679,7 @@
         "50570696261797": "259.99",
         "50570696294565": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570696130725": {
               "active": null,
@@ -574717,7 +574717,7 @@
         "50570705109157": "259.99",
         "50570705141925": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570704978085": {
               "active": null,
@@ -574755,7 +574755,7 @@
         "50570711433381": "259.99",
         "50570711466149": "259.99",
         "_advertised": {
-          "revision": 5017,
+          "revision": 5018,
           "variants": {
             "50570711302309": {
               "active": null,
@@ -574793,7 +574793,7 @@
         "50570713432229": "259.99",
         "50570713464997": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570713301157": {
               "active": null,
@@ -574831,7 +574831,7 @@
         "50570720149669": "259.99",
         "50570720182437": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570720018597": {
               "active": null,
@@ -574869,7 +574869,7 @@
         "50570740367525": "259.99",
         "50570740400293": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570740236453": {
               "active": null,
@@ -574907,7 +574907,7 @@
         "50570741973157": "259.99",
         "50570742005925": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570741842085": {
               "active": null,
@@ -574945,7 +574945,7 @@
         "50570748362917": "259.99",
         "50570748395685": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570748231845": {
               "active": null,
@@ -574983,7 +574983,7 @@
         "50570749837477": "259.99",
         "50570749870245": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570749706405": {
               "active": null,
@@ -575021,7 +575021,7 @@
         "50570770448549": "259.99",
         "50570770481317": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570770317477": {
               "active": null,
@@ -575059,7 +575059,7 @@
         "50570772218021": "259.99",
         "50570772250789": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "50570772086949": {
               "active": null,
@@ -575091,7 +575091,7 @@
       },
       "10954979999909": {
         "_advertised": {
-          "revision": 1055,
+          "revision": 1056,
           "variants": {
             "51427014901925": {
               "active": null,
@@ -575123,7 +575123,7 @@
       },
       "10955022303397": {
         "_advertised": {
-          "revision": 1055,
+          "revision": 1056,
           "variants": {
             "51427719020709": {
               "active": null,
@@ -575155,7 +575155,7 @@
       },
       "10977098498213": {
         "_advertised": {
-          "revision": 559,
+          "revision": 560,
           "variants": {
             "51567772500133": {
               "active": null,
@@ -575199,7 +575199,7 @@
       },
       "10977395114149": {
         "_advertised": {
-          "revision": 559,
+          "revision": 560,
           "variants": {
             "51572537688229": {
               "active": null,
@@ -575243,7 +575243,7 @@
       },
       "10977496105125": {
         "_advertised": {
-          "revision": 559,
+          "revision": 560,
           "variants": {
             "51574376890533": {
               "active": null,
@@ -575287,7 +575287,7 @@
       },
       "5976401150117": {
         "_advertised": {
-          "revision": 446,
+          "revision": 447,
           "variants": {
             "37356099535013": {
               "active": null,
@@ -575319,7 +575319,7 @@
       },
       "8516995350693": {
         "_advertised": {
-          "revision": 4172,
+          "revision": 4173,
           "variants": {
             "43374144946341": {
               "active": null,
@@ -575351,7 +575351,7 @@
       },
       "8862371479717": {
         "_advertised": {
-          "revision": 4181,
+          "revision": 4182,
           "variants": {
             "44301651869861": {
               "active": null,
@@ -575383,7 +575383,7 @@
       },
       "9216598573221": {
         "_advertised": {
-          "revision": 4171,
+          "revision": 4172,
           "variants": {
             "45901699252389": {
               "active": null,
@@ -575415,7 +575415,7 @@
       },
       "9216610926757": {
         "_advertised": {
-          "revision": 4182,
+          "revision": 4183,
           "variants": {
             "45901772488869": {
               "active": null,
@@ -575453,7 +575453,7 @@
         "45930863919269": "259.99",
         "45930863952037": "259.99",
         "_advertised": {
-          "revision": 5027,
+          "revision": 5028,
           "variants": {
             "45930863788197": {
               "active": null,
